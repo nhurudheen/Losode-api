@@ -1,0 +1,546 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Losode API",
+        "description": "API documentation for Losode",
+        "version": "1.0"
+    },
+    "servers": [
+        {
+            "url": "http://localhost:8000"
+        }
+    ],
+    "paths": {
+        "/api/v1/auth/create-account": {
+            "post": {
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Create Vendor Account",
+                "operationId": "96091b9a1ab6198ac641ea5230857e04",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CreateVendorAccountRequestSchema"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
+        "/api/v1/auth/login": {
+            "post": {
+                "tags": [
+                    "Authentication"
+                ],
+                "summary": "Vendor Login",
+                "operationId": "ffb95920b61c855e4cc0e1357fe9512d",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LoginRequestSchema"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
+        "/api/v1/user/list-product": {
+            "get": {
+                "tags": [
+                    "User"
+                ],
+                "summary": "List product",
+                "operationId": "8d801aebc25d23e4b1dc934796fdd951",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    },
+                    {
+                        "name": "all",
+                        "in": "query",
+                        "description": "Return all products without pagination",
+                        "required": false,
+                        "schema": {
+                            "type": "boolean",
+                            "example": false
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
+        "/api/v1/user/fetch-product": {
+            "get": {
+                "tags": [
+                    "User"
+                ],
+                "summary": "Fetch Product",
+                "operationId": "9a8bc911c00d68df3ab018fc8615b716",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "in": "query",
+                        "description": "ID of the product to fetch",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Product fetched successfully"
+                    },
+                    "404": {
+                        "description": "Product not found"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    }
+                }
+            }
+        },
+        "/api/v1/user/search-product": {
+            "get": {
+                "tags": [
+                    "User"
+                ],
+                "summary": "Search Product",
+                "operationId": "2077190e0c0d2ebd7e0ef605cdcaaf2e",
+                "parameters": [
+                    {
+                        "name": "productName",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "Rice"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Product fetched successfully"
+                    },
+                    "404": {
+                        "description": "Product not found"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    }
+                }
+            }
+        },
+        "/api/v1/user/order-product": {
+            "post": {
+                "tags": [
+                    "User"
+                ],
+                "summary": "Create Order",
+                "operationId": "6dd791c65591fc700dfc6c042eb918f2",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/OrderRequestSchema"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
+        "/api/v1/vendor/create-product": {
+            "post": {
+                "tags": [
+                    "Vendor"
+                ],
+                "summary": "Create Product (Vendor)",
+                "operationId": "8fcd643ddd005535f5e4fea1eb571797",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CreateProductRequestSchema"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Product created successfully"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    }
+                }
+            }
+        },
+        "/api/v1/vendor/list-product": {
+            "get": {
+                "tags": [
+                    "Vendor"
+                ],
+                "summary": "List Vendor Products",
+                "operationId": "598663690a5b4d152c0b699318bbaad6",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    },
+                    {
+                        "name": "all",
+                        "in": "query",
+                        "description": "Return all products without pagination",
+                        "required": false,
+                        "schema": {
+                            "type": "boolean",
+                            "example": false
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "List of vendor products"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    }
+                }
+            }
+        },
+        "/api/v1/vendor/update-product": {
+            "put": {
+                "tags": [
+                    "Vendor"
+                ],
+                "summary": "Update Product (Vendor)",
+                "operationId": "990ecf366294ff384ddbb37e5c66b73c",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdateProductRequestSchema"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Product updated successfully"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    }
+                }
+            }
+        },
+        "/api/v1/vendor/delete-product": {
+            "delete": {
+                "tags": [
+                    "Vendor"
+                ],
+                "summary": "Delete Product",
+                "operationId": "b4b6fe3280ce36bbf75002d714729aa0",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "in": "query",
+                        "description": "ID of the product to delete",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Product deleted successfully"
+                    },
+                    "404": {
+                        "description": "Product not found"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    }
+                }
+            }
+        },
+        "/api/v1/vendor/change-product-status": {
+            "get": {
+                "tags": [
+                    "Vendor"
+                ],
+                "summary": "Change Product Status",
+                "operationId": "722f21e2ac39b1c0e3da563e6fa2ae7f",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "in": "query",
+                        "description": "ID of the product to disable or enable",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Product Change successfully"
+                    },
+                    "404": {
+                        "description": "Product not found"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "CreateProductRequestSchema": {
+                "required": [
+                    "description",
+                    "price",
+                    "quantity",
+                    "name"
+                ],
+                "properties": {
+                    "description": {
+                        "type": "string",
+                        "example": "Parboiled rice"
+                    },
+                    "price": {
+                        "type": "number",
+                        "example": 5000
+                    },
+                    "quantity": {
+                        "type": "integer",
+                        "example": 10
+                    },
+                    "name": {
+                        "type": "string",
+                        "example": "Rice"
+                    }
+                },
+                "type": "object"
+            },
+            "CreateVendorAccountRequestSchema": {
+                "required": [
+                    "firstname",
+                    "lastname",
+                    "business_address",
+                    "email",
+                    "phone_number",
+                    "business_name",
+                    "password",
+                    "password_confirmation"
+                ],
+                "properties": {
+                    "firstname": {
+                        "type": "string",
+                        "example": "John Doe"
+                    },
+                    "lastname": {
+                        "type": "string",
+                        "example": "John Doe"
+                    },
+                    "business_address": {
+                        "type": "string",
+                        "example": "Sample text"
+                    },
+                    "email": {
+                        "type": "string",
+                        "example": "john@gmail.com"
+                    },
+                    "phone_number": {
+                        "type": "string",
+                        "example": "08012345678"
+                    },
+                    "business_name": {
+                        "type": "string",
+                        "example": "John Doe"
+                    },
+                    "password": {
+                        "type": "string",
+                        "example": "Testing@123"
+                    },
+                    "password_confirmation": {
+                        "type": "string",
+                        "example": "Testing@123"
+                    }
+                },
+                "type": "object"
+            },
+            "LoginRequestSchema": {
+                "required": [
+                    "email",
+                    "password"
+                ],
+                "properties": {
+                    "email": {
+                        "type": "string",
+                        "example": "test@losode.com"
+                    },
+                    "password": {
+                        "type": "string",
+                        "example": "Password@123"
+                    }
+                },
+                "type": "object"
+            },
+            "OrderRequestSchema": {
+                "required": [
+                    "name",
+                    "email",
+                    "phone_number",
+                    "address",
+                    "products"
+                ],
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "example": "John Doe"
+                    },
+                    "email": {
+                        "type": "string",
+                        "example": "john@example.com"
+                    },
+                    "phone_number": {
+                        "type": "string",
+                        "example": "08012345678"
+                    },
+                    "address": {
+                        "type": "string",
+                        "example": "No 20 House"
+                    },
+                    "products": {
+                        "type": "array",
+                        "items": {
+                            "required": [
+                                "product_id",
+                                "quantity"
+                            ],
+                            "properties": {
+                                "product_id": {
+                                    "type": "integer",
+                                    "example": 25
+                                },
+                                "quantity": {
+                                    "type": "integer",
+                                    "example": 2
+                                }
+                            },
+                            "type": "object"
+                        }
+                    }
+                },
+                "type": "object"
+            },
+            "UpdateProductRequestSchema": {
+                "required": [
+                    "product_id"
+                ],
+                "properties": {
+                    "product_id": {
+                        "type": "integer",
+                        "example": 25
+                    },
+                    "description": {
+                        "type": "string",
+                        "example": ""
+                    },
+                    "price": {
+                        "type": "string",
+                        "example": ""
+                    },
+                    "quantity": {
+                        "type": "string",
+                        "example": ""
+                    },
+                    "name": {
+                        "type": "string",
+                        "example": ""
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "securitySchemes": {
+            "x-api-key": {
+                "type": "apiKey",
+                "in": "header",
+                "name": "x-api-key",
+                "description": "General API key for access"
+            },
+            "Bearer Token": {
+                "type": "http",
+                "scheme": "bearer",
+                "bearerFormat": "JWT",
+                "description": "JWT authorization header"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Authentication",
+            "description": "Authentication"
+        },
+        {
+            "name": "User",
+            "description": "User"
+        },
+        {
+            "name": "Vendor",
+            "description": "Vendor"
+        }
+    ],
+    "security": [
+        {
+            "x-api-key": [],
+            "Bearer Token": []
+        }
+    ]
+}
